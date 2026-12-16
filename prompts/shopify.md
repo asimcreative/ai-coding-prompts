@@ -117,7 +117,7 @@ The merchant wants: {{feature_request}}
 **Prompt:**
 
 ```text
-Implement an AJAX cart drawer for this theme. First check whether the theme already has a cart drawer or cart notification component I should extend instead.
+Implement an AJAX cart drawer for this theme ({{theme_name_and_version}}). First check whether the theme already has a cart drawer or cart notification component I should extend instead.
 
 Requirements:
 - Use the Shopify AJAX Cart API endpoints (/cart/add.js, /cart/change.js, /cart.js), with the locale-aware root URL from window.Shopify.routes.root

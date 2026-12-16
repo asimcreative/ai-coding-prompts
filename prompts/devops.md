@@ -214,7 +214,7 @@ Prefer a small set of reliable alerts over many noisy ones. Suggest tools at a f
 **Prompt:**
 
 ```text
-Audit how this project handles configuration and secrets. Do not print any secret values you find; refer to them by file, line and variable name only.
+Audit how this {{stack}} project handles configuration and secrets. It is deployed to: {{environments}}. Do not print any secret values you find; refer to them by file, line and variable name only.
 
 Check:
 - Secrets committed to the repository now or in history (search for keys, tokens, passwords, private keys, connection strings); give me the git commands to search history myself
