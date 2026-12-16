@@ -176,6 +176,22 @@ for (const f of REQUIRED_TEMPLATE_FILES) {
   if (existsSync(join(ROOT, f))) err(join(ROOT, f), 0, 'agent instruction files belong under templates/, not the repository root');
 }
 
+// The root README quotes prompt counts; keep them honest.
+const readmeFile = join(ROOT, 'README.md');
+if (existsSync(readmeFile)) {
+  const readme = read(readmeFile);
+  const totalPrompts = categoryReport.reduce((s, [, c]) => s + c, 0);
+  for (const m of readme.matchAll(/prompts-(\d+)-|(\d+) prompts in (\d+) categories/g)) {
+    const quoted = Number(m[1] ?? m[2]);
+    if (quoted !== totalPrompts) err(readmeFile, 0, `README says ${quoted} prompts but the library has ${totalPrompts}`);
+    if (m[3] && Number(m[3]) !== categoryReport.length) err(readmeFile, 0, `README says ${m[3]} categories but there are ${categoryReport.length}`);
+  }
+  for (const [slug, count] of categoryReport) {
+    const row = readme.match(new RegExp(`\\]\\(prompts/${slug}\\.md\\) \\| (\\d+) \\|`));
+    if (row && Number(row[1]) !== count) err(readmeFile, 0, `README lists ${row[1]} prompts for ${slug}, actual ${count}`);
+  }
+}
+
 // ---------------------------------------------------------------- report
 const pad = (label, value, width = 34) => `  ${label} ${'.'.repeat(Math.max(2, width - label.length))} ${value}`;
 const total = categoryReport.reduce((s, [, c]) => s + c, 0);
