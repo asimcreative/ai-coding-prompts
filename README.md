@@ -157,6 +157,10 @@ Improvements are very welcome, especially sharper versions of existing prompts a
 - **Content** (prompts, templates, guides and other documentation): [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE).
 - **Code** (`scripts/` and `package.json`): [MIT](LICENSE-MIT).
 
+[LICENSE](LICENSE) holds the standard, unmodified CC BY 4.0 legal text, so GitHub and licence scanners can recognise it. Everything outside `scripts/` and `package.json` falls under it.
+
+When you republish or redistribute the material, credit it like this: "ai-coding-prompts by Muhammad Asim Saleem (https://github.com/asimcreative/ai-coding-prompts), licensed under CC BY 4.0".
+
 You do not need to credit anyone when you paste a prompt into your AI tool or copy a template into your own project. Attribution applies when you republish or redistribute the material itself.
 
 Copyright 2026 Muhammad Asim Saleem.

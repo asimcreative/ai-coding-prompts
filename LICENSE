@@ -1,24 +1,3 @@
-ai-coding-prompts
-Copyright (c) 2026 Muhammad Asim Saleem
-
-This repository is dual-licensed:
-
-  * Content (everything except the scripts/ directory and package.json):
-    prompts, templates, guides and other documentation are licensed under
-    the Creative Commons Attribution 4.0 International License (CC BY 4.0).
-    The full license text follows below.
-
-  * Code (the scripts/ directory and package.json) is licensed under the
-    MIT License. See LICENSE-MIT.
-
-Attribution for CC BY 4.0: "ai-coding-prompts by Muhammad Asim Saleem
-(https://github.com/asimcreative/ai-coding-prompts), licensed under CC BY 4.0".
-You do NOT need to credit anyone when you paste a prompt into your AI tool or
-copy a template into your own project. Attribution applies when you
-republish or redistribute the material itself.
-
-=======================================================================
-
 Attribution 4.0 International
 
 =======================================================================

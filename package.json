@@ -1,6 +1,6 @@
 {
   "name": "ai-coding-prompts",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Reusable prompts and project instruction templates for AI coding assistants (Claude Code, OpenAI Codex, Gemini CLI, Google Antigravity).",
   "type": "module",
