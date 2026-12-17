@@ -4,6 +4,7 @@
 
 Built from day-to-day work on Laravel, WordPress and WooCommerce, Shopify, and React and Next.js projects for agency clients. Every prompt says when to use it, has `{{placeholders}}` you fill in, and asks the assistant to plan, verify and show its evidence instead of guessing.
 
+[![CI](https://github.com/asimcreative/ai-coding-prompts/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/ai-coding-prompts/actions/workflows/ci.yml)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Scripts: MIT](https://img.shields.io/badge/scripts-MIT-blue.svg)](LICENSE-MIT)
 [![Prompts: 144](https://img.shields.io/badge/prompts-144-brightgreen.svg)](prompts/README.md)
