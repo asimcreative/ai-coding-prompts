@@ -4,12 +4,7 @@
 
 Built from day-to-day work on Laravel, WordPress and WooCommerce, Shopify, and React and Next.js projects for agency clients. Every prompt says when to use it, has `{{placeholders}}` you fill in, and asks the assistant to plan, verify and show its evidence instead of guessing.
 
-[![CI](https://github.com/asimcreative/ai-coding-prompts/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/ai-coding-prompts/actions/workflows/ci.yml)
-[![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE)
-[![Scripts: MIT](https://img.shields.io/badge/scripts-MIT-blue.svg)](LICENSE-MIT)
-[![Prompts: 144](https://img.shields.io/badge/prompts-144-brightgreen.svg)](prompts/README.md)
-[![Templates: 5 stacks](https://img.shields.io/badge/templates-5%20stacks-orange.svg)](templates/README.md)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![CI](https://github.com/asimcreative/ai-coding-prompts/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/ai-coding-prompts/actions/workflows/ci.yml) [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![Scripts: MIT](https://img.shields.io/badge/scripts-MIT-blue.svg)](LICENSE-MIT) [![Prompts: 144](https://img.shields.io/badge/prompts-144-brightgreen.svg)](prompts/README.md) [![Templates: 5 stacks](https://img.shields.io/badge/templates-5%20stacks-orange.svg)](templates/README.md) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 ## Contents
 
@@ -168,5 +163,4 @@ Copyright 2026 Muhammad Asim Saleem.
 
 ---
 
-Curated by **Muhammad Asim Saleem**, full-stack developer and agency owner in Karachi, Pakistan, working with Laravel, PHP, Vue, React, Next.js, Shopify and WordPress.
-[asimsaleem.dev](https://www.asimsaleem.dev) · [GitHub @asimcreative](https://github.com/asimcreative)
+Curated by **Muhammad Asim Saleem**, full-stack developer and agency owner in Karachi, Pakistan, working with Laravel, PHP, Vue, React, Next.js, Shopify and WordPress. [asimsaleem.dev](https://www.asimsaleem.dev) · [GitHub @asimcreative](https://github.com/asimcreative)
