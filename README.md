@@ -1,14 +1,16 @@
-# AI Coding Prompts
+# AI Coding Prompts: reusable prompts and CLAUDE.md, AGENTS.md and GEMINI.md templates
 
-**Reusable prompts and ready-to-copy project instruction files for getting real work out of AI coding assistants: Claude Code, OpenAI Codex, Gemini CLI, Google Antigravity, or plain chat.**
+AI Coding Prompts is a free, open-source library of 144 reusable prompts and ready-to-copy project instruction files for developers who use AI coding assistants (Claude Code, OpenAI Codex, Gemini CLI, Google Antigravity or plain chat) to plan, review, debug, test and ship real work. It is curated by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 Built from day-to-day work on Laravel, WordPress and WooCommerce, Shopify, and React and Next.js projects for agency clients. Every prompt says when to use it, has `{{placeholders}}` you fill in, and asks the assistant to plan, verify and show its evidence instead of guessing.
+
+**Get a template:** `curl -fsSL -o AGENTS.md https://raw.githubusercontent.com/asimcreative/ai-coding-prompts/main/templates/laravel/AGENTS.md` · **Browse the prompts:** [prompt index](prompts/README.md)
 
 [![CI](https://github.com/asimcreative/ai-coding-prompts/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/ai-coding-prompts/actions/workflows/ci.yml) [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![Scripts: MIT](https://img.shields.io/badge/scripts-MIT-blue.svg)](LICENSE-MIT) [![Prompts: 144](https://img.shields.io/badge/prompts-144-brightgreen.svg)](prompts/README.md) [![Templates: 5 stacks](https://img.shields.io/badge/templates-5%20stacks-orange.svg)](templates/README.md) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 ## Contents
 
-- [What's inside](#whats-inside)
+- [Features](#features)
 - [Quick start](#quick-start)
 - [How to use these prompts](#how-to-use-these-prompts)
 - [Prompt categories](#prompt-categories)
@@ -16,10 +18,11 @@ Built from day-to-day work on Laravel, WordPress and WooCommerce, Shopify, and R
 - [Tool guides](#tool-guides)
 - [Example](#example)
 - [Repository checks](#repository-checks)
+- [FAQ](#faq)
 - [Contributing](#contributing)
 - [License](#license)
 
-## What's inside
+## Features
 
 | Folder | What you get |
 | --- | --- |
@@ -143,6 +146,28 @@ npm run index   # regenerate prompts/README.md after adding or renaming prompts
 ```
 
 The checker verifies that every prompt has the required sections in order, placeholders are well-formed `{{lower_snake_case}}`, no two prompts share a title, every relative link and anchor resolves, the prompt index is up to date, and the three files in each template folder share identical rules.
+
+## FAQ
+
+### Are these prompts free to use?
+
+Yes. The prompts, templates and guides are licensed under CC BY 4.0 and the scripts under MIT. You do not need to credit anyone when you paste a prompt into your AI tool or copy a template into your own project; attribution applies only when you republish or redistribute the material itself.
+
+### Which AI coding assistants do the prompts work with?
+
+They are written for agentic tools such as Claude Code, OpenAI Codex, Gemini CLI and Google Antigravity, which can read files and run commands themselves. They also work in plain chat: paste the relevant code, diff or output where the prompt refers to it.
+
+### What is the difference between CLAUDE.md, AGENTS.md and GEMINI.md?
+
+They are project instruction files that each tool loads at the start of a session: Claude Code reads `CLAUDE.md` (and `AGENTS.md` when no `CLAUDE.md` exists), Codex reads `AGENTS.md`, Gemini CLI reads `GEMINI.md`, and Antigravity reads either `AGENTS.md` or `GEMINI.md`. In this repository the three files in each template folder contain identical rules with tool-specific headers, and `npm test` keeps them in sync.
+
+### Which stacks do the instruction templates cover?
+
+Laravel, Next.js, WordPress plugins and Shopify themes, plus a generic version for any other project. Copy the file into your project root, replace every `{{placeholder}}`, delete what does not apply, and check that each command actually runs.
+
+### How do I get the best results from a prompt?
+
+Fill in every placeholder with specifics, keep the verification steps the prompt asks for, never paste secrets such as API keys or `.env` contents, and review everything before you commit it. The [general best practices guide](guides/general-best-practices.md) covers these habits in more detail.
 
 ## Contributing
 
