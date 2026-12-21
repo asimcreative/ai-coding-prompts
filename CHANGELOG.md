@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## Unreleased
+## 1.1.0 - 2026-12-21
 
 ### Added
 - `guides/claude-code.md`: a section on hooks, with a tested script that blocks shell commands naming an `.env` file, its settings entry and a way to try a hook by hand.
