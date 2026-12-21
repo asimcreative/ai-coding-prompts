@@ -130,6 +130,61 @@ A sensible starting point for a web project is to allow your test and lint comma
 
 Check the [permissions documentation](https://code.claude.com/docs/en/permissions) for the exact rule syntax supported by your version before relying on it, and only use the modes that skip approvals in isolated environments.
 
+## Hooks
+
+`CLAUDE.md` asks; a hook enforces. A hook is a command of yours that Claude Code runs at a fixed point, for example before a tool call (`PreToolUse`) or after one (`PostToolUse`). It gets the details as JSON on standard input. Exit code 0 means no objection; exit code 2 blocks the call and passes your error message to Claude.
+
+This one refuses shell commands that name an `.env` file, which the `Read` deny rules above do not fully cover. Save it as `.claude/hooks/block-env.mjs`:
+
+```js
+let input = '';
+for await (const chunk of process.stdin) input += chunk;
+
+let command;
+try {
+  command = JSON.parse(input).tool_input?.command ?? '';
+} catch {
+  console.error('Blocked: the hook could not read its input.');
+  process.exit(2);
+}
+
+// .env and .env.production, but not .env.example or process.env
+if (/(^|[^\w.-])\.env(?!\.example\b)(\.[\w-]+)*(?![\w-])/.test(command)) {
+  console.error('Blocked: this command names an env file. Read .env.example instead.');
+  process.exit(2);
+}
+```
+
+Register it in `.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-env.mjs" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Test a hook by hand before you rely on it:
+
+```bash
+echo '{"tool_input":{"command":"cat .env"}}' | node .claude/hooks/block-env.mjs; echo "exit $?"
+```
+
+```text
+Blocked: this command names an env file. Read .env.example instead.
+exit 2
+```
+
+The script catches mistakes, not tricks: `cat .e*` still gets through. For a hard limit on what commands can read, use the [sandbox](https://code.claude.com/docs/en/sandboxing). Hooks run with your user's rights, so read the hooks of a repository before you trust it. All events and fields are in the [hooks guide](https://code.claude.com/docs/en/hooks-guide).
+
 ## Sessions and context
 
 - `claude --continue` resumes the most recent session in the current directory; `claude --resume` (or `/resume` inside a session) lets you pick one.
@@ -151,4 +206,5 @@ Check the [permissions documentation](https://code.claude.com/docs/en/permission
 
 - [How Claude remembers your project (memory)](https://code.claude.com/docs/en/memory)
 - [Permission modes](https://code.claude.com/docs/en/permission-modes)
+- [Hooks guide](https://code.claude.com/docs/en/hooks-guide)
 - [Common workflows](https://code.claude.com/docs/en/common-workflows)

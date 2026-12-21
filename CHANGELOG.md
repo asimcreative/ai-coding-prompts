@@ -4,6 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+### Added
+- `guides/claude-code.md`: a section on hooks, with a tested script that blocks shell commands naming an `.env` file, its settings entry and a way to try a hook by hand.
+
 ### Fixed
 - `guides/claude-code.md`: the permissions section now lists all six modes and says that new terminal and VS Code sessions start in `auto` mode since version 2.1.283. It named only three modes and read as if you were always asked before edits and commands. It also shows how to go back to being asked.
 
