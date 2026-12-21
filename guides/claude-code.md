@@ -92,7 +92,30 @@ Use it for any change you would want to review before it happens. Note from the 
 
 ## Permissions
 
-Permission modes set the baseline (for example `default`, `acceptEdits`, `plan`), and rules in settings files pre-approve or block specific tools. Project rules live in `.claude/settings.json` under `permissions` with `allow`, `ask` and `deny` lists. Deny rules apply in every mode.
+Permission modes set the baseline, and rules in settings files pre-approve or block specific tools.
+
+| Mode | What runs without asking you |
+| --- | --- |
+| `default` (also called Manual) | Reading files in the project |
+| `acceptEdits` | Reading, file edits and common filesystem commands such as `mkdir` and `mv` |
+| `plan` | Reading, plus commands a classifier approves; edits wait for your approval of the plan |
+| `auto` | Everything, with a classifier model reviewing actions instead of you |
+| `dontAsk` | Reading and pre-approved tools; anything that would prompt is denied |
+| `bypassPermissions` | Almost everything; only for isolated containers and VMs |
+
+**Check which mode you start in.** Since version 2.1.283, a new session in the terminal or in VS Code starts in `auto`, not in the mode that asks before each edit and command. On Pro, Max, Ultra and Team plans this was already the case in earlier versions. To be asked again, start with `claude --permission-mode default`, or make it the default for a project in `.claude/settings.json`:
+
+```json
+{
+  "permissions": {
+    "defaultMode": "default"
+  }
+}
+```
+
+A project can choose a stricter mode this way, but not a looser one: `auto` and `bypassPermissions` are ignored in project settings. Scripts with `claude -p` start in `default`, where calls that need approval are denied unless a rule allows them.
+
+Project rules live in `.claude/settings.json` under `permissions` with `allow`, `ask` and `deny` lists. Deny rules apply in every mode.
 
 A sensible starting point for a web project is to allow your test and lint commands and deny destructive ones:
 
